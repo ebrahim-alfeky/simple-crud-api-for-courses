@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "js",
+    "hours": 30,
+    "price": 1000
+  },
+  {
+    "id": 2,
+    "name": "css",
+    "hours": 10,
+    "price": 250
+  },
+  {
+    "id": 3,
+    "name": "html",
+    "hours": 5,
+    "price": 200
+  },
+  {
+    "id": 4,
+    "name": "nodeJS",
+    "hours": 50,
+    "price": 2000
+  },
+  {
+    "id": 5,
+    "name": "react",
+    "hours": 50,
+    "price": 2000
+  },
+  {
+    "id": 6,
+    "name": "angular",
+    "hours": 60,
+    "price": 1500
+  },
+  {
+    "id": 7,
+    "name": "python",
+    "hours": 40,
+    "price": 500
+  },
+  {
+    "id": 8,
+    "name": "CPP",
+    "hours": 50,
+    "price": 1150
+  },
+  {
+    "id": 9,
+    "name": "java",
+    "hours": 70,
+    "price": 5000
+  },
+  {
+    "id": 10,
+    "name": "c#",
+    "hours": 70,
+    "price": 5000
+  }
+]
