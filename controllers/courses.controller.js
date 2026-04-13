@@ -1,4 +1,5 @@
 // controllers/courses.controller.js
+const { validationResult } = require("express-validator");
 const fileOperation = require("../utils/fileOperation")
 
 exports.list  = async (req, res) => {
@@ -85,27 +86,32 @@ exports.add = async (req, res) => {
     try {
         const { name, hours, price } = req.body;
 
-        if (!name || typeof name !== "string") {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Valid name is required" 
-            });
-        }
-        if (!hours || typeof hours !== "number" || hours <= 0) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Hours must be a positive number" 
-            });
-        }
-        if (!price || typeof price !== "number" || price <= 0) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Price must be a positive number" 
-            });
-        }
+        // if (!name || typeof name !== "string") {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Valid name is required" 
+        //     });
+        // }
+        // if (!hours || typeof hours !== "number" || hours <= 0) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Hours must be a positive number" 
+        //     });
+        // }
+        // if (!price || typeof price !== "number" || price <= 0) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Price must be a positive number" 
+        //     });
+        // }
+
+        // const errors = validationResult(req)
+        // if (!errors.isEmpty()) {
+        //     return res.status(400).json(errors.array())
+        // }
 
         const courses = await fileOperation.getCourses();
-        console.log(courses);
+        // console.log(courses);
         
         const id = courses.length > 0 ? 
             Math.max(...courses.map(c => c.id)) + 1 : 
@@ -135,17 +141,18 @@ exports.add = async (req, res) => {
 
 const update = async (req, res) => {
     try {
-        const rawId = req.params.courseID;
+        // const rawId = req.params.courseID;
+        const id = parseInt(req.params.courseID);
         const { name, hours, price } = req.body;
 
-        if (!rawId || isNaN(rawId)) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Invalid Course ID format" 
-            });
-        }
+        // if (!rawId || isNaN(rawId)) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Invalid Course ID format" 
+        //     });
+        // }
 
-        const id = parseInt(rawId);
+        // const id = parseInt(rawId);
         let courses = await fileOperation.getCourses();
 
         const index = courses.findIndex(c => c.id === id);
@@ -156,24 +163,24 @@ const update = async (req, res) => {
             });
         }
 
-        if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Name must be a non-empty string" 
-            });
-        }
-        if (hours !== undefined && (typeof hours !== "number" || hours <= 0)) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Hours must be a positive number" 
-            });
-        }
-        if (price !== undefined && (typeof price !== "number" || price <= 0)) {
-            return res.status(400).json({ 
-                success: false, 
-                message: "Price must be a positive number" 
-            });
-        }
+        // if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Name must be a non-empty string" 
+        //     });
+        // }
+        // if (hours !== undefined && (typeof hours !== "number" || hours <= 0)) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Hours must be a positive number" 
+        //     });
+        // }
+        // if (price !== undefined && (typeof price !== "number" || price <= 0)) {
+        //     return res.status(400).json({ 
+        //         success: false, 
+        //         message: "Price must be a positive number" 
+        //     });
+        // }
 
         courses[index] = {
             ...courses[index], 
