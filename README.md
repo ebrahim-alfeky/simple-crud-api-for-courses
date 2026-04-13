@@ -1,7 +1,14 @@
-# 📚 Courses API (Node.js)
+# 📚 Course API (Node.js + Express)
 
-A simple RESTful API built using **Express.js** and **Node.js** for managing courses.
-The project demonstrates CRUD operations with data stored in a local JSON file.
+## 📌 Overview
+
+A simple **RESTful API** for managing courses using:
+
+* **Node.js**
+* **Express.js**
+* **File System (JSON file as database)**
+
+This project demonstrates CRUD operations, routing, controllers, and basic validation.
 
 ---
 
@@ -9,20 +16,11 @@ The project demonstrates CRUD operations with data stored in a local JSON file.
 
 * Get all courses
 * Search courses by name
-* Get a single course by ID
-* Add a new course
-* Update existing course
-* Delete a course
-* Error handling for invalid routes and inputs
-
----
-
-## 🛠️ Technologies Used
-
-* Node.js
-* Express.js
-* Morgan
-* File System (`fs.promises`) for data storage
+* Get single course by ID
+* Add new course
+* Update course (PATCH)
+* Delete course
+* Error handling (404 & 500)
 
 ---
 
@@ -31,42 +29,35 @@ The project demonstrates CRUD operations with data stored in a local JSON file.
 ```
 project/
 │
-├── index.js        # Main server file
-├── functions.js    # Business logic (controllers)
-├── utilis.js       # File operations (read/write JSON)
-├── courses.json    # Database (mock data)
+├── index.js
+├── controllers/
+│   └── courses.controller.js
+├── routers/
+│   └── course.router.js
+├── utils/
+│   └── fileOperation.js
+├── models/
+│   └── course.model.json
 └── package.json
 ```
 
 ---
 
-## ⚙️ Installation & Setup
-
-1. Clone the repository:
-
-```bash
-git clone <repo-url>
-```
-
-2. Navigate to project folder:
-
-```bash
-cd project
-```
-
-3. Install dependencies:
+## ⚙️ Installation
 
 ```bash
 npm install
 ```
 
-4. Run the server:
+---
+
+## ▶️ Run the Server
 
 ```bash
 node index.js
 ```
 
-📌 Server will run on:
+Server runs on:
 
 ```
 http://localhost:3000
@@ -76,7 +67,7 @@ http://localhost:3000
 
 ## 📡 API Endpoints
 
-### 🏠 Home
+### 🔹 Home
 
 ```
 GET /
@@ -93,7 +84,7 @@ Response:
 
 ---
 
-### 📋 Get All Courses
+### 🔹 Get All Courses
 
 ```
 GET /courses
@@ -101,7 +92,7 @@ GET /courses
 
 ---
 
-### 🔍 Search Courses
+### 🔹 Search Courses
 
 ```
 GET /courses/search?name=js
@@ -109,7 +100,7 @@ GET /courses/search?name=js
 
 ---
 
-### 📄 Get Course By ID
+### 🔹 Get Course by ID
 
 ```
 GET /courses/:courseID
@@ -117,7 +108,7 @@ GET /courses/:courseID
 
 ---
 
-### ➕ Add New Course
+### 🔹 Add Course
 
 ```
 POST /courses
@@ -127,15 +118,15 @@ Body:
 
 ```json
 {
-  "name": "new course",
-  "hours": 20,
-  "price": 500
+  "name": "Node.js",
+  "hours": 50,
+  "price": 2000
 }
 ```
 
 ---
 
-### ✏️ Update Course
+### 🔹 Update Course
 
 ```
 PATCH /courses/:courseID
@@ -143,7 +134,7 @@ PATCH /courses/:courseID
 
 ---
 
-### ❌ Delete Course
+### 🔹 Delete Course
 
 ```
 DELETE /courses/:courseID
@@ -151,66 +142,36 @@ DELETE /courses/:courseID
 
 ---
 
-## 🧠 How It Works
+## 🧠 Key Concepts Used
 
-* Data is stored in `courses.json` as a simple database.
-* `utilis.js` handles:
-
-  * Reading data (`getCourses`)
-  * Writing data (`saveCourses`)
-* `functions.js` يحتوي على كل الـ logic:
-
-  * Validation
-  * Filtering
-  * Updating
-* `index.js` بيربط كل ده مع routes باستخدام Express.
+* Express Routing
+* Middleware (`express.json`, `morgan`)
+* Controllers pattern
+* File System (fs.promises)
+* Error handling
+* Data validation
 
 ---
 
-## ⚠️ Error Handling
+## ⚠️ Notes
 
-* 400 → Bad Request (invalid input)
-* 404 → Not Found (course أو route)
-* 500 → Internal Server Error
-
----
-
-## 🧪 Sample Data
-
-The project starts with predefined courses like:
-
-* JavaScript
-* CSS
-* HTML
-* Node.js
-* React
-* Angular
-* Python
+* Data is stored in a JSON file (not suitable for production)
+* No authentication implemented
+* IDs are auto-generated
 
 ---
 
-## 💡 Future Improvements
+## 🛠️ Future Improvements
 
-* استخدام Database زي MongoDB بدل JSON
-* إضافة Authentication
-* Pagination & Sorting
-* تحسين Validation باستخدام مكتبات زي Joi
+* Add authentication (JWT)
+* Use a real database (MongoDB / PostgreSQL)
+* Add pagination
+* Add advanced validation (Joi / Zod)
 
 ---
 
 ## 👨‍💻 Author
 
-Developed by **Ebrahim Al Feky**
-
----
-
-## 📌 Notes
-
-* المشروع مناسب للتعلم وفهم:
-
-  * REST APIs
-  * CRUD Operations
-  * File handling في Node.js
-* يفضل استخدام Postman أو Thunder Client لاختبار الـ APIs
+Ebrahim Al Feky
 
 ---
