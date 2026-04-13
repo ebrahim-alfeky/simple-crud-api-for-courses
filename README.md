@@ -38,6 +38,8 @@ project/
 │   └── fileOperation.js
 ├── models/
 │   └── course.model.json
+├── middlewares/
+│   └── validation.middlewares.js
 └── package.json
 ```
 
@@ -149,7 +151,7 @@ DELETE /courses/:courseID
 * Controllers pattern
 * File System (fs.promises)
 * Error handling
-* Data validation
+* Data validation using express-validator
 
 ---
 
