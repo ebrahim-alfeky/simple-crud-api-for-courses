@@ -1,10 +1,10 @@
-// utilis.js
 const fsPromises = require("fs").promises;
-const FILE_PATH = "./courses.json";
+const path = require("path");
 
+const FILE_PATH = path.join(__dirname, "../models/course.model.json");
 exports.getCourses = async function getCourses() {
     try {
-        const data = await fsPromises.readFile(FILE_PATH, "utf-8");
+        const data = await fsPromises.readFile(FILE_PATH, "utf-8");        
         return JSON.parse(data);
     } catch (err) {
         if (err.code === 'ENOENT') return [];

@@ -1,10 +1,11 @@
-// functions.js
-const fileOperation = require("./utilis")
+// controllers/courses.controller.js
+const fileOperation = require("../utils/fileOperation")
 
 exports.list  = async (req, res) => {
     try {
         const courses = await fileOperation.getCourses();
-
+        //console.log(courses);
+        
         if (courses.length === 0) {
             return res.status(404).json({ 
                 success: false, 
@@ -104,6 +105,7 @@ exports.add = async (req, res) => {
         }
 
         const courses = await fileOperation.getCourses();
+        console.log(courses);
         
         const id = courses.length > 0 ? 
             Math.max(...courses.map(c => c.id)) + 1 : 

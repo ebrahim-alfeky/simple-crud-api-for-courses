@@ -1,7 +1,7 @@
 // index.js
 const express = require("express");
 const morgan = require('morgan');
-const functions = require("./functions.js")
+const courseRouter = require("./routers/course.router")
 const app = express();
 
 app.use(morgan("dev"));
@@ -14,23 +14,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// GET ALL COURSES
-app.get("/courses", functions.list);
-
-// SEARCH BY NAME
-app.get("/courses/search", functions.search);
-
-// ADD NEW COURSE
-app.post("/courses", functions.add);
-
-// GET ONE BY ID
-app.get("/courses/:courseID", functions.fiindOne)
-
-// UPDATE COURSE
-app.patch("/courses/:courseID", functions.patch)
-
-// DELETE COURSE
-app.delete("/courses/:courseID", functions.delete)
+app.use("/courses", courseRouter)
 
 // --- [Error Handling] ---
 app.use((req, res) => {
